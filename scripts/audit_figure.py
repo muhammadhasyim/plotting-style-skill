@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified PDF & Matplotlib QA CLI for `hasyim-figure-style`.
+"""Unified PDF & Matplotlib QA CLI for `plotting-style-skill`.
 
 Bundles four essential publication-figure verification and post-processing tools:
 1. `fix-fonts` : Converts CFF-flavored OpenType fonts (e.g. CMU Serif `.otf`) embedded as
@@ -411,7 +411,7 @@ def audit_matplotlib_figure(fig, gap_pt: float = 1.5) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="PDF & Matplotlib QA CLI for hasyim-figure-style")
+    ap = argparse.ArgumentParser(description="PDF & Matplotlib QA CLI for plotting-style-skill")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_fix = sub.add_parser("fix-fonts", help="Convert CFF FontFile2 outlines to TrueType in PDF(s)")

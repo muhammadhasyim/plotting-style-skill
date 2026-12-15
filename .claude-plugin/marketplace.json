@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "plotting-style-skill",
-  "description": "Publication-grade scientific plotting and 3D PyMOL molecular illustration skill (Hasyim-figure-style).",
+  "description": "Publication-grade scientific plotting and 3D PyMOL molecular illustration skill (plotting-style-skill).",
   "owner": {
-    "name": "Muhammad R. Hasyim"
+    "name": "plotting-style-skill"
   },
   "plugins": [
     {
-      "name": "hasyim-figure-style",
+      "name": "plotting-style-skill",
       "source": "./",
       "description": "Creates publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern math diagrams, and 3D PyMOL protein-ligand illustrations.",
       "category": "science",

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Hasyim Figure Style emblem" width="96">
+<img src="assets/logo.svg" alt="Plotting Style Skill emblem" width="96">
 
-# Hasyim Figure Style (`hasyim-figure-style`)
+# Plotting Style Skill (`plotting-style-skill`)
 
 **An agent skill and Python toolkit for publication-grade scientific figures, physical-inch Matplotlib layouts, Computer Modern math typography, and 3D PyMOL molecular illustrations.**
 
@@ -11,11 +11,11 @@
 [![Paper Archive](https://img.shields.io/badge/Reference_Paper-boltz--tps--paper-2f6f9f.svg?style=flat-square)](https://github.com/muhammadhasyim/boltz-tps-paper)
 [![Codebase](https://img.shields.io/badge/Code-tps--cofolding-5b2a86.svg?style=flat-square)](https://github.com/muhammadhasyim/tps-cofolding)
 
-<img src="assets/demo_quickstart.png" alt="Three-panel quickstart figure rendered with hasyim-figure-style" width="840">
+<img src="assets/demo_quickstart.png" alt="Three-panel quickstart figure rendered with plotting-style-skill" width="840">
 
 </div>
 
-`hasyim-figure-style` packages the complete visual language, quantitative font-size ratios, physical-inch layout geometry, muted botanical/ochre/slate color palettes, headless 3D PyMOL rendering pipeline, and 4-gate PDF quality checker developed for *What Do Co-Folding Models Learn?* (14 main-text figures and 27 Supplementary Information figures).
+`plotting-style-skill` packages the complete visual language, quantitative font-size ratios, physical-inch layout geometry, muted botanical/ochre/slate color palettes, headless 3D PyMOL rendering pipeline, and 4-gate PDF quality checker developed for *What Do Co-Folding Models Learn?* (14 main-text figures and 27 Supplementary Information figures).
 
 Works across **Google Antigravity**, **Claude Code**, **Claude Cowork**, **OpenAI Codex**, **Gemini CLI**, **Cursor**, and any [agentskills.io](https://agentskills.io)-compatible coding agent.
 
@@ -42,13 +42,13 @@ npx skills add muhammadhasyim/plotting-style-skill
 Install as a standalone global skill:
 
 ```bash
-git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/config/skills/hasyim-figure-style
+git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/config/skills/plotting-style-skill
 ```
 
 Or install as a toggleable Antigravity plugin (includes `plugin.json` and `assets/logo.svg`):
 
 ```bash
-git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/config/plugins/hasyim-figure-style
+git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/config/plugins/plotting-style-skill
 ```
 
 ### 3. Claude Code & Claude Cowork
@@ -56,24 +56,24 @@ git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/c
 Clone directly into Claude Code's global skills directory:
 
 ```bash
-git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.claude/skills/hasyim-figure-style
+git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.claude/skills/plotting-style-skill
 ```
 
 Or install via the bundled single-plugin marketplace (works in both Claude Code and Claude Cowork):
 
 ```text
 /plugin marketplace add muhammadhasyim/plotting-style-skill
-/plugin install hasyim-figure-style@plotting-style-skill
+/plugin install plotting-style-skill@plotting-style-skill
 ```
 
 ### 4. OpenAI Codex & Gemini CLI
 
 ```bash
 # OpenAI Codex (global or workspace .agents/skills/)
-git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.agents/skills/hasyim-figure-style
+git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.agents/skills/plotting-style-skill
 
 # Gemini CLI
-git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/skills/hasyim-figure-style
+git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/skills/plotting-style-skill
 ```
 
 ### 5. All-in-One Multi-Agent Installer (Linux, macOS, WSL)
@@ -140,25 +140,25 @@ python3 examples/quickstart_figure.py
 python3 scripts/audit_figure.py check-pdf examples/out/quickstart_figure.pdf --width 6.75 --strict
 ```
 
-Or import `hasyim_style` directly in any Python figure script:
+Or import `plotting_style` directly in any Python figure script:
 
 ```python
 import sys
 sys.path.insert(0, "/path/to/plotting-style-skill/scripts")
-import hasyim_style as hs
+import plotting_style as ps
 
-pg = hs.Page(height=2.25, mode="main")  # 6.75 in two-column canvas
-pg.letter(0.04, 2.08, "A")
-ax = pg.ax(0.58, 0.44, 2.50, 1.48)
-ax.plot(x, y, color=hs.METHOD_COLORS["opes_explore"], lw=hs.LW["line"])
-hs.tidy(ax, r"round equivalents $t$", r"coverage $C$")
+pg = ps.Page(height=2.25, mode="main")  # 6.75 in two-column canvas
+pg.letter(0.04, 2.10, "A")
+ax = pg.ax(0.58, 0.44, 2.50, 1.40)
+ax.plot(x, y, color=ps.METHOD_COLORS["opes_explore"], lw=ps.LW["line"])
+ps.tidy(ax, r"round equivalents $t$", r"coverage $C$")
 pg.save("fig_demo.pdf")  # runs collision audit, CFF->TrueType fix, and PNG preview
 ```
 
 ## Repository Contents
 
 - [`SKILL.md`](SKILL.md): Agent skill instructions, trigger conditions, quantitative design rules, and step-by-step workflow.
-- [`scripts/hasyim_style.py`](scripts/hasyim_style.py): Physical-inch `Page` engine, bundled `CMU Serif` loader, color palettes, `Page.tokens()` multi-color math, state/saddle marks, and callout helpers.
+- [`scripts/plotting_style.py`](scripts/plotting_style.py): Physical-inch `Page` engine, bundled `CMU Serif` loader, color palettes, `Page.tokens()` multi-color math, state/saddle marks, and callout helpers.
 - [`scripts/pymol_render.py`](scripts/pymol_render.py): Headless PyMOL `perfect_look` setup, multi-layer z-depth-faded RGBA renderer, PCA/Kabsch camera math, `zoom_view`, and exact 3D-to-2D `project()`.
 - [`scripts/audit_figure.py`](scripts/audit_figure.py): CLI and Python API for `fix-fonts`, `check-pdf`, `preview`, and Matplotlib collision checks.
 - [`scripts/install.sh`](scripts/install.sh): Cross-agent installer (`--global`, `--copy`, `--target`, `--check-deps`, `--install-fonts`).
@@ -167,7 +167,7 @@ pg.save("fig_demo.pdf")  # runs collision audit, CFF->TrueType fix, and PNG prev
 - [`references/boltz_tps_paper_catalog.md`](references/boltz_tps_paper_catalog.md): Complete 41-figure visual archetype catalog mapped to the online paper and codebase.
 - [`examples/quickstart_figure.py`](examples/quickstart_figure.py): Self-contained 3-panel demo and 4-gate QA verification.
 
-## Reference Archives & Attribution
+## Reference Archives & License
 
 - **Manuscript & finished figure PDFs (`figures/`, `anc/figures/`):** https://github.com/muhammadhasyim/boltz-tps-paper
 - **Sampler, analysis, & figure codebase (`scripts/paper/`, `reproduce/`):** https://github.com/muhammadhasyim/tps-cofolding

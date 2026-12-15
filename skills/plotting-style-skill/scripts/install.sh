@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Installer & dependency verifier for the `hasyim-figure-style` agent skill.
+# Installer & dependency verifier for the `plotting-style-skill` agent skill.
 #
 # Usage:
 #   bash scripts/install.sh --check-deps
 #   bash scripts/install.sh --global              # symlink into Antigravity, Claude Code, Codex, & Gemini CLI
 #   bash scripts/install.sh --global --copy       # copy files instead of symlinking
-#   bash scripts/install.sh --target /path/to/dir # install into <dir>/hasyim-figure-style
+#   bash scripts/install.sh --target /path/to/dir # install into <dir>/plotting-style-skill
 #   bash scripts/install.sh --install-fonts       # install bundled CMU Serif .otf fonts into user font dir
 
 set -euo pipefail
 
-SKILL_NAME="hasyim-figure-style"
+SKILL_NAME="plotting-style-skill"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ -d "${ROOT_DIR}/skills/${SKILL_NAME}" && -f "${ROOT_DIR}/skills/${SKILL_NAME}/SKILL.md" ]]; then
   SKILL_DIR="${ROOT_DIR}/skills/${SKILL_NAME}"

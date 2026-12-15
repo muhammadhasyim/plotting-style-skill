@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runnable 3-panel quickstart demonstrating `hasyim-figure-style` (`W = 6.75 in`).
+"""Runnable 3-panel quickstart demonstrating `plotting-style-skill` (`W = 6.75 in`).
 
 Generates `examples/out/quickstart_figure.pdf` (with TrueType-converted CMU Serif
 outlines) and `examples/out/quickstart_figure.png`, and runs the 4-gate PDF audit.
@@ -18,12 +18,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import numpy as np
-import hasyim_style as hs
+import plotting_style as ps
 import audit_figure as af
 
 
 def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
-    pg = hs.Page(height=2.25, mode="main")
+    pg = ps.Page(height=2.25, mode="main")
 
     # Panel A: 2D F_theta landscape, minimum-resistance string, state discs, and multi-color math
     pg.letter(0.04, 2.10, "A")
@@ -31,10 +31,10 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
         0.31,
         2.10,
         [
-            (r"F_\theta(s) = ", hs.INK),
-            (r"-\ln p_\theta", hs.PALETTE["blue"]),
-            (r"\, + \,", hs.INK),
-            (r"C", hs.PALETTE["ochre"]),
+            (r"F_\theta(s) = ", ps.INK),
+            (r"-\ln p_\theta", ps.PALETTE["blue"]),
+            (r"\, + \,", ps.INK),
+            (r"C", ps.PALETTE["ochre"]),
         ],
     )
     ax_a = pg.ax(0.58, 0.44, 1.60, 1.40)
@@ -50,7 +50,7 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
     F -= F.min()
     F_masked = np.ma.masked_where(F > 18.0, F)
     pcm = ax_a.pcolormesh(
-        X, Y, F_masked, cmap=hs.fes_cmap(), vmin=0.0, vmax=18.0, shading="auto"
+        X, Y, F_masked, cmap=ps.fes_cmap(), vmin=0.0, vmax=18.0, shading="auto"
     )
     pcm.set_rasterized(True)
     ax_a.contour(
@@ -59,19 +59,19 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
         F_masked,
         levels=np.arange(3.0, 18.0, 3.0),
         colors="white",
-        linewidths=hs.LW["contour"],
+        linewidths=ps.LW["contour"],
         alpha=0.72,
     )
     sx = np.linspace(-1.05, 1.03, 80)
     sy = 0.18 * np.sin(np.pi * (sx / 1.05))
     ax_a.plot(sx, sy, color="white", lw=3.0, zorder=5)
-    ax_a.plot(sx, sy, color=hs.INK, lw=1.45, zorder=6)
-    hs.state_mark(ax_a, -1.05, 0.0, "1")
-    hs.state_mark(ax_a, 1.03, 0.0, "2")
-    hs.ts_mark(ax_a, 0.0, 0.48)
+    ax_a.plot(sx, sy, color=ps.INK, lw=1.45, zorder=6)
+    ps.state_mark(ax_a, -1.05, 0.0, "1")
+    ps.state_mark(ax_a, 1.03, 0.0, "2")
+    ps.ts_mark(ax_a, 0.0, 0.48)
     ax_a.set_xlim(-2.4, 2.4)
     ax_a.set_ylim(-2.0, 2.0)
-    hs.tidy(ax_a, "collective variable $s_1$ (\u00c5)", "collective variable $s_2$ (\u00c5)")
+    ps.tidy(ax_a, "collective variable $s_1$ (\u00c5)", "collective variable $s_2$ (\u00c5)")
 
     # Panel B: Log-log exploration coverage scaling with IQR ribbon and in-place series labels
     pg.letter(2.44, 2.10, "B")
@@ -83,30 +83,30 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
         t,
         cov_opes * 0.88,
         np.clip(cov_opes * 1.10, 0, 1.0),
-        color=hs.METHOD_COLORS["opes_explore"],
+        color=ps.METHOD_COLORS["opes_explore"],
         alpha=0.15,
         lw=0,
     )
     ax_b.plot(
-        t, cov_opes, color=hs.METHOD_COLORS["opes_explore"], lw=hs.LW["line"]
+        t, cov_opes, color=ps.METHOD_COLORS["opes_explore"], lw=ps.LW["line"]
     )
-    ax_b.plot(t, cov_iid, color=hs.METHOD_COLORS["iid"], lw=hs.LW["line"])
+    ax_b.plot(t, cov_iid, color=ps.METHOD_COLORS["iid"], lw=ps.LW["line"])
     ax_b.set_xscale("log")
     ax_b.set_yscale("log")
     ax_b.set_xlim(3.0, 1500.0)
     ax_b.set_ylim(0.05, 1.15)
-    hs.direct_series_labels(
+    ps.direct_series_labels(
         ax_b,
         [
-            ("OPES Explore", hs.METHOD_COLORS["opes_explore"]),
-            ("i.i.d.", hs.METHOD_COLORS["iid"]),
+            ("OPES Explore", ps.METHOD_COLORS["opes_explore"]),
+            ("i.i.d.", ps.METHOD_COLORS["iid"]),
         ],
         anchor=(0.97, 0.30),
         ha="right",
         va="top",
         fontsize=pg.fs["legend"],
     )
-    hs.tidy(ax_b, r"round equivalents $t$", r"coverage $C$")
+    ps.tidy(ax_b, r"round equivalents $t$", r"coverage $C$")
 
     # Panel C: Per-residue backbone shift profile with shaded functional segment
     pg.letter(4.84, 2.10, "C")
@@ -114,21 +114,21 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
     res = np.arange(1, 101)
     cryst = 0.30 + 2.10 * np.exp(-0.5 * ((res - 52) / 6.5) ** 2)
     model = 0.25 + 1.50 * np.exp(-0.5 * ((res - 52) / 7.5) ** 2)
-    ax_c.axvspan(40, 64, color=hs.SPAN_SAGE, lw=0, zorder=0)
-    ax_c.plot(res, cryst, color=hs.INK, lw=hs.LW["line"])
-    ax_c.plot(res, model, color=hs.PALETTE["ochre"], lw=hs.LW["line"])
+    ax_c.axvspan(40, 64, color=ps.SPAN_SAGE, lw=0, zorder=0)
+    ax_c.plot(res, cryst, color=ps.INK, lw=ps.LW["line"])
+    ax_c.plot(res, model, color=ps.PALETTE["ochre"], lw=ps.LW["line"])
     ax_c.set_xlim(1, 100)
     ax_c.set_ylim(0, 2.8)
     ax_c.set_xticks([50, 100])
-    hs.direct_series_labels(
+    ps.direct_series_labels(
         ax_c,
-        [("crystal", hs.INK), ("model", hs.PALETTE["ochre"])],
+        [("crystal", ps.INK), ("model", ps.PALETTE["ochre"])],
         anchor=(0.98, 0.95),
         ha="right",
         va="top",
         fontsize=pg.fs["legend"],
     )
-    hs.tidy(ax_c, "residue", "C$\\alpha$ shift (\u00c5)")
+    ps.tidy(ax_c, "residue", "C$\\alpha$ shift (\u00c5)")
 
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     save_report = pg.save(out_pdf, preview_dpi=preview_dpi)

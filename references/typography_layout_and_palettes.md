@@ -66,7 +66,7 @@ LW = {
 ## 3. Minimal Whitespace Redundancy Architecture
 
 ### Why `Page` Replaces `subplots()` and `tight_layout()`
-Standard Matplotlib grids allocate equal gutters everywhere, repeat tick labels across rows/columns, and leave `0.4` to `0.8 in` of dead whitespace around figure borders. In `hasyim-figure-style`, every figure is built on an explicit physical-inch coordinate grid:
+Standard Matplotlib grids allocate equal gutters everywhere, repeat tick labels across rows/columns, and leave `0.4` to `0.8 in` of dead whitespace around figure borders. In `plotting-style-skill`, every figure is built on an explicit physical-inch coordinate grid:
 
 1. **Bottom-up row budgeting:** Compute total figure height `H = BOTTOM + row_1_h + gap_1 + row_2_h + TOP` directly from the panels it contains:
    - `BOTTOM`: `0.36` to `0.50 in` (just enough for tick labels + single-line `xlabel` at `labelpad = 1.5` to `3.0 pt`).

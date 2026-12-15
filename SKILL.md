@@ -1,21 +1,21 @@
 ---
-name: hasyim-figure-style
+name: plotting-style-skill
 description: >-
   Creates publication-grade scientific figures, multi-panel data layouts, mathematical
-  pedagogy diagrams, and 3D PyMOL protein-ligand illustrations in the Hasyim-figure-style
-  house aesthetic (distilled from Muhammad R. Hasyim's Boltz-2 enhanced TPS paper and SI).
-  Use whenever the user invokes Hasyim-figure-style or hasyim-figure-style, or asks for
-  publication figures, journal/arXiv/PRX/Cell/ICML plots, free-energy or model landscapes,
-  conformational pathway panels, or PyMOL molecular structure figures with body-matched
-  CMU Serif typography, exact label-to-legend font-size ratios, inline mathematical
-  symbols, muted botanical/ochre/slate palettes, and minimal whitespace redundancy.
+  pedagogy diagrams, and 3D PyMOL protein-ligand illustrations in a clean journal
+  aesthetic (distilled from the Boltz-2 enhanced TPS manuscript and 27-figure SI).
+  Use whenever the user invokes plotting-style-skill, or asks for publication figures,
+  journal/arXiv/PRX/Cell/ICML plots, free-energy or model landscapes, conformational
+  pathway panels, or PyMOL molecular structure figures with body-matched CMU Serif
+  typography, exact label-to-legend font-size ratios, inline mathematical symbols,
+  muted botanical/ochre/slate palettes, and minimal whitespace redundancy.
 ---
 
-# Hasyim Figure Style (`hasyim-figure-style`)
+# Plotting Style Skill (`plotting-style-skill`)
 
 ## Overview
 
-`hasyim-figure-style` encodes the complete visual language, quantitative layout geometry, typography, color system, 3D PyMOL molecular rendering pipeline, and automated PDF verification workflow developed for *What Do Co-Folding Models Learn?* (main manuscript and 27-figure Supplementary Information).
+`plotting-style-skill` encodes the complete visual language, quantitative layout geometry, typography, color system, 3D PyMOL molecular rendering pipeline, and automated PDF verification workflow developed for *What Do Co-Folding Models Learn?* (main manuscript and 27-figure Supplementary Information).
 
 Every figure follows five non-negotiable principles:
 1. **Print-first physical sizing:** Draw on the exact LaTeX target width (`6.75 in` for two-column `figure*`, `6.50 in` for one-column SI `\textwidth`, `3.25 in` for single-column floats) so printed text sits at body-text scale (`9.5` to `11.0 pt`, never `< 9.0 pt`) and curves remain bold (`1.3` to `1.8 pt`).
@@ -24,7 +24,7 @@ Every figure follows five non-negotiable principles:
 4. **Editorial 3D biomolecular illustrations (`perfect_look`):** Render proteins and ligands headlessly in PyMOL with orthographic projection (`FOV = 20°`, `450 DPI`), soft two-light shading (`ambient = 0.55`, `direct = 0.45`, `specular = 0.12`), thin dark-sage silhouette outlines (`ray_trace_mode = 1`), multi-layer Pillow alpha-compositing (`under` depth-faded context, `ghost` gray reference state, `top` active gold/slate moving elements), mathematically computed cameras (`pca_axes`, `in_plane`, `zoom_view`), and vector Matplotlib arrows/arcs/callouts projected directly from 3D coordinates onto 2D image pixels.
 5. **Mandatory 4-gate PDF QA:** Audit every Matplotlib figure for text/line collisions, convert embedded CFF `CMU Serif` outlines to TrueType outlines (`fix-fonts`) so Overleaf/`pdf.js` never scrambles glyphs, check printed point sizes (`check-pdf`), and visually inspect a `pymupdf`-rendered PNG preview.
 
-## Reference Archive (Online & Local)
+## Reference Archive
 
 Use the archived paper and codebase as the canonical visual benchmark:
 - **Manuscript & finished figure PDFs (`figures/*.pdf`, `anc/figures/*.pdf`):** https://github.com/muhammadhasyim/boltz-tps-paper
@@ -36,7 +36,7 @@ Use the archived paper and codebase as the canonical visual benchmark:
 
 Always prioritize this exact Python stack (run via the project's environment, `uv run`, or `pixi run`):
 
-| Priority | Package | Role in `hasyim-figure-style` |
+| Priority | Package | Role in `plotting-style-skill` |
 | :--- | :--- | :--- |
 | **1 (Core 2D & Layout)** | `matplotlib`, `numpy`, `scipy` | `Agg` vector PDF canvas, physical-inch `add_axes`, `CMU Serif` + `cm` math, `patheffects.withStroke` white halos, `ConnectionPatch` zoom links, `FancyArrowPatch` arcs, KDE/spline smoothing, SVD/Kabsch alignment. |
 | **2 (PDF Fonts & QA)** | `pymupdf` (`fitz`), `fontTools`, `Pillow` (`PIL`) | **Mandatory post-processing & QA:** `fontTools` + `pymupdf` convert CFF `.otf` fonts to TrueType outlines (`fix-fonts`); `pymupdf` audits printed font/stroke point sizes and renders exact PNG previews; `Pillow` alpha-composites multi-layer RGBA PyMOL renders and crops tight bounding boxes. |
@@ -92,10 +92,10 @@ Read [typography_layout_and_palettes.md](./references/typography_layout_and_pale
 ## Bundled Scripts & Workflow
 
 This skill ships four self-contained scripts in `./scripts/`:
-1. [hasyim_style.py](./scripts/hasyim_style.py): Importable `Page` layout class, CMU Serif setup, palettes, `fes_cmap()`, `tokens()` multi-color equations, circled state/saddle marks, white-haloed arrows, zoom-box connectors, and edge-packed callouts.
+1. [plotting_style.py](./scripts/plotting_style.py): Importable `Page` layout class, CMU Serif setup, palettes, `fes_cmap()`, `tokens()` multi-color equations, circled state/saddle marks, white-haloed arrows, zoom-box connectors, and edge-packed callouts.
 2. [pymol_render.py](./scripts/pymol_render.py): Headless PyMOL `perfect_look` initializer, multi-layer RGBA renderer with 4-bin z-depth fading, Kabsch/PCA camera builders, true `zoom_view` close-up math, and exact 3D-to-2D pixel `project()`.
 3. [audit_figure.py](./scripts/audit_figure.py): CLI and Python API for `fix-fonts` (CFF-to-TrueType PDF outline conversion), `check-pdf` (printed font-size, stroke-width, and whitespace audit), `preview` (`pymupdf` PNG rendering), and Matplotlib artist collision auditing.
-4. [install.sh](./scripts/install.sh): Installs or symlinks `hasyim-figure-style` globally across Antigravity, Claude Code, Codex, and Gemini CLI, or checks Python/font dependencies (`bash scripts/install.sh --check-deps`).
+4. [install.sh](./scripts/install.sh): Installs or symlinks `plotting-style-skill` globally across Antigravity, Claude Code, Codex, and Gemini CLI, or checks Python/font dependencies (`bash scripts/install.sh --check-deps`).
 
 ### Standard Figure-Generation Procedure
 
@@ -105,8 +105,8 @@ This skill ships four self-contained scripts in `./scripts/`:
 2. **If 3D structures are included, read [pymol_3d_and_math_overlays.md](./references/pymol_3d_and_math_overlays.md) and render layers first:**
    - Superpose structures on the rigid core (`kabsch`), orient the camera mathematically (`pca_axes`, `in_plane`, `ligand_camera`, `fit_view`), render `450 DPI` transparent RGBA layers via `pymol_render.py` (`cartoon_smooth_loops = 0` for short peptides <= 15 residues!), and record the 18-float `view` and `[W_px, H_px]` in `render.json`.
    - Never render text inside PyMOL. Project 3D anchor atoms to 2D image pixels with `project(xyz, view, W_px, H_px)` and draw all labels, arrows, rotation arcs, and dashed boxes as crisp Matplotlib vector artists.
-3. **Compose the figure with `hasyim_style.Page`:**
-   - Import `hasyim_style as hs` (add `<skill_dir>/scripts` to `sys.path`), initialize `pg = hs.Page(height=H, mode="main")`, place axes via `pg.ax(x, y, w, h)`, style axes with `hs.tidy(ax, xl, yl)`, and save via `pg.save(out_pdf)` (which automatically runs collision checks, CFF-to-TrueType font conversion, and PNG preview generation).
+3. **Compose the figure with `plotting_style.Page`:**
+   - Import `plotting_style as ps` (add `<skill_dir>/scripts` to `sys.path`), initialize `pg = ps.Page(height=H, mode="main")`, place axes via `pg.ax(x, y, w, h)`, style axes with `ps.tidy(ax, xl, yl)`, and save via `pg.save(out_pdf)` (which automatically runs collision checks, CFF-to-TrueType font conversion, and PNG preview generation).
 4. **Run the 4-Gate QA Check via [audit_figure.py](./scripts/audit_figure.py):**
    ```bash
    python3 <skill_dir>/scripts/audit_figure.py fix-fonts path/to/fig.pdf
@@ -121,4 +121,4 @@ This skill ships four self-contained scripts in `./scripts/`:
 - **Never skip `fix-fonts` when using `CMU Serif`:** Matplotlib embeds `.otf` CFF outlines under a `CIDFontType2` PDF tag that renders garbled characters in Overleaf and browser `pdf.js` viewers unless converted to quadratic TrueType outlines.
 - **Never put wordy titles on subpanels or tiny `< 9 pt` text:** Use bold `A`, `B`, `C` letters alone, keep internal annotations to mathematical symbols or 1 to 2 words, and verify `0%` of characters fall below `9.0 pt` at printed width.
 - **Never enable `cartoon_smooth_loops = 1` on short β-hairpins/peptides** (such as chignolin): It flattens short turns and detaches side chains from the backbone trace. Set `smooth_loops=False` for short peptides.
-- **Never draw un-haloed arrows or text over 3D renders or dense curves:** Always place a white stroke halo (`hs.halo(2.4)` on text, or a white underlay arrow `lw + 1.5` beneath colored motion arrows) so annotations remain crisp over ribbons and contours.
+- **Never draw un-haloed arrows or text over 3D renders or dense curves:** Always place a white stroke halo (`ps.halo(2.4)` on text, or a white underlay arrow `lw + 1.5` beneath colored motion arrows) so annotations remain crisp over ribbons and contours.

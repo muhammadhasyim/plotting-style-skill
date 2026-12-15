@@ -1,11 +1,7 @@
 {
-  "name": "hasyim-figure-style",
+  "name": "plotting-style-skill",
   "version": "1.0.0",
   "description": "Publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern typography, inline mathematical overlays, and headless 3D PyMOL protein-ligand renders.",
-  "author": {
-    "name": "Muhammad R. Hasyim",
-    "url": "https://github.com/muhammadhasyim"
-  },
   "homepage": "https://github.com/muhammadhasyim/plotting-style-skill",
   "repository": "https://github.com/muhammadhasyim/plotting-style-skill",
   "license": "MIT",

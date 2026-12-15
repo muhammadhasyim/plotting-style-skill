@@ -1,6 +1,6 @@
 # PyMOL 3D Molecular Illustrations & Vector Mathematical Overlays
 
-This reference documents the complete 3D-to-2D rendering and annotation architecture behind every protein, nucleic-acid, and small-molecule panel in `hasyim-figure-style` (distilled from `perfect_look.py`, `inset_style.py`, `render_paper_insets.py`, `cv_definitions.py`, `diagnostics_pedagogy.py`, and `eftu_cycle.py`).
+This reference documents the complete 3D-to-2D rendering and annotation architecture behind every protein, nucleic-acid, and small-molecule panel in `plotting-style-skill` (distilled from `perfect_look.py`, `inset_style.py`, `render_paper_insets.py`, `cv_definitions.py`, `diagnostics_pedagogy.py`, and `eftu_cycle.py`).
 
 
 ## 1. The `perfect_look` PyMOL Rendering Specification

@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Standalone Matplotlib layout, typography, palette, and annotation toolkit for `hasyim-figure-style`.
+"""Standalone Matplotlib layout, typography, palette, and annotation toolkit for `plotting-style-skill`.
 
 Distilled from `case_figure_draw.py`, `cell_figures.py`, `sampling_pedagogy.py`,
 `cv_definitions.py`, `diagnostics_pedagogy.py`, `tradeoff_figure.py`, and `eftu_cycle.py`.
 
 Quick example:
     import sys
-    sys.path.insert(0, "/path/to/hasyim-figure-style/scripts")
-    import hasyim_style as hs
+    sys.path.insert(0, "/path/to/plotting-style-skill/scripts")
+    import plotting_style as ps
 
-    pg = hs.Page(height=2.25, mode="main")   # 6.75 in wide two-column canvas
+    pg = ps.Page(height=2.25, mode="main")   # 6.75 in wide two-column canvas
     pg.letter(0.04, 2.08, "A")
     ax = pg.ax(0.62, 0.44, 2.55, 1.50)
-    ax.plot(x, y, color=hs.METHOD_COLORS["opes_explore"], lw=hs.LW["line"])
-    hs.tidy(ax, r"round equivalents $t$", r"coverage $C$")
+    ax.plot(x, y, color=ps.METHOD_COLORS["opes_explore"], lw=ps.LW["line"])
+    ps.tidy(ax, r"round equivalents $t$", r"coverage $C$")
     pg.save("fig_demo.pdf")                  # auto-fixes CMU TrueType outlines + writes PNG preview
 """
 from __future__ import annotations
@@ -473,7 +473,7 @@ def tidy(
     tickpad: float = 1.6,
     right_spine: bool = False,
 ) -> None:
-    """Apply tight despined `hasyim-figure-style` formatting to `ax`."""
+    """Apply tight despined `plotting-style-skill` formatting to `ax`."""
     f = fs or FS_MAIN
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(right_spine)

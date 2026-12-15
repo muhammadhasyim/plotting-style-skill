@@ -245,7 +245,7 @@ def start_pymol(look: str = "perfect", smooth_loops: bool = True):
 
 
 def configure_style(cmd, *, look: str = "perfect", smooth_loops: bool = True) -> None:
-    """Apply `hasyim-figure-style` lighting, outline, cartoon geometry, and named colors to `cmd`."""
+    """Apply `plotting-style-skill` lighting, outline, cartoon geometry, and named colors to `cmd`."""
     cmd.reinitialize()
     cmd.bg_color("white")
     base = {

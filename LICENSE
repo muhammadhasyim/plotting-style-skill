@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Muhammad R. Hasyim
+Copyright (c) 2026 plotting-style-skill contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -24,5 +24,5 @@ SOFTWARE.
 
 Third-Party Font Notice:
 The Computer Modern Unicode (`CMU Serif`) OpenType font files bundled in
-`fonts/` and `skills/hasyim-figure-style/fonts/` are licensed under the SIL
+`fonts/` and `skills/plotting-style-skill/fonts/` are licensed under the SIL
 Open Font License, Version 1.1 (`fonts/OFL.txt`).
