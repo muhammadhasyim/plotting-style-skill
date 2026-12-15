@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "plotting-style-skill",
-  "description": "Publication-grade scientific plotting and 3D PyMOL molecular illustration skill (plotting-style-skill).",
+  "description": "Publication-grade scientific plotting, Python-to-TikZ hybrid schematics, and 3D PyMOL molecular illustration skill (plotting-style-skill).",
   "owner": {
     "name": "plotting-style-skill"
   },
@@ -9,14 +9,15 @@
     {
       "name": "plotting-style-skill",
       "source": "./",
-      "description": "Creates publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern math diagrams, and 3D PyMOL protein-ligand illustrations.",
+      "description": "Creates publication-grade scientific figures, physical-inch Matplotlib layouts, Python-generated LaTeX/TikZ hybrid diagrams, Computer Modern math typography, and 3D PyMOL illustrations.",
       "category": "science",
       "keywords": [
         "matplotlib",
+        "tikz",
+        "latex",
         "pymol",
         "scientific-figures",
-        "publication-plots",
-        "structural-biology"
+        "publication-plots"
       ]
     }
   ]

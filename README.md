@@ -4,18 +4,20 @@
 
 # Plotting Style Skill (`plotting-style-skill`)
 
-**An agent skill and Python toolkit for publication-grade scientific figures, physical-inch Matplotlib layouts, Computer Modern math typography, and 3D PyMOL molecular illustrations.**
+**An agent skill and Python toolkit for publication-grade scientific figures, physical-inch Matplotlib layouts, Python-generated LaTeX/TikZ hybrid schematics, Computer Modern math typography, and 3D PyMOL molecular illustrations.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-26332a.svg?style=flat-square)](LICENSE)
 [![Fonts: CMU Serif (SIL OFL)](https://img.shields.io/badge/Fonts-CMU_Serif_Bundled-b57a00.svg?style=flat-square)](fonts/OFL.txt)
 [![Paper Archive](https://img.shields.io/badge/Reference_Paper-boltz--tps--paper-2f6f9f.svg?style=flat-square)](https://github.com/muhammadhasyim/boltz-tps-paper)
 [![Codebase](https://img.shields.io/badge/Code-tps--cofolding-5b2a86.svg?style=flat-square)](https://github.com/muhammadhasyim/tps-cofolding)
 
-<img src="assets/demo_quickstart.png" alt="Three-panel quickstart figure rendered with plotting-style-skill" width="840">
+<img src="assets/demo_quickstart.png" alt="Three-panel Matplotlib quickstart figure rendered with plotting-style-skill" width="840">
+
+<img src="assets/demo_tikz_hybrid.png" alt="Python-generated hybrid TikZ equivariant workflow and convergence card" width="840">
 
 </div>
 
-`plotting-style-skill` packages the complete visual language, quantitative font-size ratios, physical-inch layout geometry, muted botanical/ochre/slate color palettes, headless 3D PyMOL rendering pipeline, and 4-gate PDF quality checker developed for *What Do Co-Folding Models Learn?* (14 main-text figures and 27 Supplementary Information figures).
+`plotting-style-skill` packages a mathematically driven visual language, quantitative font-size ratios, physical-inch Matplotlib layout engine, Python-to-TikZ hybrid diagram generator, muted botanical/ochre/slate color palettes, headless 3D PyMOL rendering pipeline, and 4-gate PDF quality checker.
 
 Works across **Google Antigravity**, **Claude Code**, **Claude Cowork**, **OpenAI Codex**, **Gemini CLI**, **Cursor**, and any [agentskills.io](https://agentskills.io)-compatible coding agent.
 
@@ -78,7 +80,7 @@ git clone https://github.com/muhammadhasyim/plotting-style-skill.git ~/.gemini/s
 
 ### 5. All-in-One Multi-Agent Installer (Linux, macOS, WSL)
 
-Symlink (or `--copy`) into Antigravity, Claude Code, Codex, and Gemini CLI simultaneously and verify your Python dependencies:
+Symlink (or `--copy`) into Antigravity, Claude Code, Codex, and Gemini CLI simultaneously and verify your Python and LaTeX dependencies:
 
 ```bash
 git clone https://github.com/muhammadhasyim/plotting-style-skill.git
@@ -88,84 +90,88 @@ bash scripts/install.sh --check-deps
 bash scripts/install.sh --global
 ```
 
-## Five Non-Negotiable Visual Rules
+## Medium-Selection Heuristics (When to Use Matplotlib vs. LaTeX/TikZ vs. Hybrid Composition)
 
-1. **Print-first physical canvases:** Draw directly at the final LaTeX column width (`W = 6.75 in` for two-column `figure*`, `W = 6.50 in` for one-column SI `\textwidth`, `W = 3.25 in` for single-column floats) so printed text lands at `9.5` to `11.0 pt` (never `< 9.0 pt`).
-2. **Physical-inch panel geometry (`Page.ax`):** Place every panel in explicit physical inches (`fig.add_axes([x/W, y/H, w/W, h/H])`, `savefig.pad_inches = 0`), never `plt.subplots()` with `tight_layout()`. Hide top and right spines, share axis labels across aligned grids, and replace boxed legends with point-stepped in-place curve labels.
-3. **Body-matched `CMU Serif` + Computer Modern math:** Four core `CMU Serif` OpenType faces (`cmunrm.otf`, `cmunti.otf`, `cmunbx.otf`, `cmunbi.otf`) ship directly in `fonts/` under SIL OFL 1.1 so figures match LaTeX body prose on any machine with zero font setup. Subpanels carry bold standalone letters (`A`, `B`, `C`) without wordy titles; governing formulas appear once and support TeX-kerned multi-color highlighting via `Page.tokens()`.
-4. **Editorial 3D PyMOL renders (`perfect_look`):** Render proteins, nucleic acids, and ligands headlessly in PyMOL with orthographic projection (`FOV = 20 deg`, `450 DPI`), two-light ambient shading, dark-sage silhouette outlines, 4-bin z-depth fading, and `Pillow` RGBA layer compositing (`under` scaffold, `ghost` reference state, `top` moving motif). Never draw text inside PyMOL; project 3D coordinates onto 2D image pixels via `project()` and draw vector arrows, arcs, and labels in Matplotlib.
-5. **Mandatory 4-gate PDF QA (`audit_figure.py`):** Every saved PDF automatically runs artist collision checks, converts embedded CFF `.otf` outlines to TrueType quadratic splines (`fix-fonts`, preventing Overleaf and `pdf.js` glyph corruption), verifies printed font sizes (`check-pdf`), and renders a raster preview (`preview`) for visual inspection.
+A core principle of `plotting-style-skill` is **never forcing every figure into one plotting tool and never hand-faking coordinates**: Python is always the numerical and geometric engine, while Matplotlib, LaTeX/TikZ, PyMOL, and PyMuPDF each handle what they render best.
+
+| Mode | Engine Pipeline | When to Choose |
+| :--- | :--- | :--- |
+| **1. Pure Matplotlib Physical-Inch Canvas** | `plotting_style.Page` -> `fix-fonts` PDF | 2D scalar fields (`fes_soft` contours), dense trajectories/scatters (`> 5,000` pts), multi-seed IQR bands, residue profiles, and PyMOL close-ups. |
+| **2. Python-Generated Hybrid TikZ Master Canvas** | Python tensors + PyMOL JSON -> `TikzCanvas` (`x=1pt, y=1pt`) -> `tectonic` / `pdflatex` | **"Figure 1" method/model overviews** combining rounded `panelgray` cards, **real intermediate tensor/activation micro-heatmaps** (`l = 0..L` equivariant towers), orthogonal skip buses, `\underbrace` display math, PyMOL 3D renders with sphere-trimmed vector graph overlays (`S = width_pt / width_A`, `clearest_ring_point()`), and white-inset learning curves. |
+| **3. Parametric TikZ Micro-Panel + PyMuPDF Stitching** | Standalone TikZ (`fix-cm`, `declare function`) + Matplotlib `.pdf` -> `compose_pdf_panels()` | Multi-panel figures mixing **differential/stochastic geometric schematics** (oblique 3D path tubes, floor shadows, circular magnifying lenses `\clip (Lc) circle (R)`, tangent sightlines) beside **heavy simulation data panels**, stamped with unified `cmunbx.otf` panel letters. |
+| **4. Python-Computed Pure-TikZ `\input` Pedagogy** | Python solver (SDE/KDE/MBAR) -> `affine_coords()` `.tex` (`x=1cm, y=1cm`) + `*_numbers.json` | 1D/2D theoretical or algorithmic sheets included directly via `\input{...}` so `\cref{...}`, `\textsc{...}`, and caption numbers match plotted curves by construction. |
+| **5. Vector PDF Surgery** | TikZ `x=1bp, y=1bp` white-mask overlay or `pymupdf` span redaction | Updating mathematical notation or replacing 3D molecular renders inside an existing vector PDF without rasterizing vector line art. |
+
+See [`references/latex_tikz_and_hybrid_figures.md`](references/latex_tikz_and_hybrid_figures.md) for complete LaTeX preambles (including scaled `cmr10` font declarations that avoid chunky `cmr6`/`cmr7` optical bloat and `mod(\v, 6.283185)` TeX overflow guards).
+
+## Six Non-Negotiable Visual Rules
+
+1. **Print-first physical canvases:** Draw directly at the final LaTeX column width (`W = 6.75 in = 486 bp` or `490 pt` for full-width figures, `W = 6.50 in` for one-column SI `\textwidth`, `W = 3.25 in` for single-column floats) so printed data-plot text lands at `9.5` to `11.0 pt` (never `< 9.0 pt`).
+2. **Explicit coordinate geometry (`Page.ax` & `TikzCanvas`):** Place every panel in explicit physical inches or TeX points, never `plt.subplots()` with `tight_layout()`. Hide top and right spines on data plots, share axis labels across aligned grids, and replace boxed legends with point-stepped in-place curve labels.
+3. **Body-matched `CMU Serif` + Computer Modern math:** Four core `CMU Serif` OpenType faces (`cmunrm.otf`, `cmunti.otf`, `cmunbx.otf`, `cmunbi.otf`) ship directly in `fonts/` under SIL OFL 1.1. Data subpanels carry bold standalone letters (`A`, `B`, `C`) without wordy titles; schematic labels stay at **two words or fewer** while equations (`Page.tokens()`, `\underbrace`) carry mathematical meaning.
+4. **Real activations and numerical solutions over cartoons:** Extract real forward-pass tensor slices or exact SDE/MBAR numerical solutions in Python rather than drawing arbitrary Bézier curves or placeholder network circles.
+5. **Editorial 3D PyMOL renders (`perfect_look`):** Render molecules and `.cube` density isosurfaces headlessly in PyMOL with orthographic projection (`FOV = 20 deg`, `450–600 DPI`), SVD principal-axis optimal box packing, `Pillow` RGBA layer compositing, and exact 3D-to-2D projected vector overlays in Matplotlib or TikZ.
+6. **Mandatory 4-gate PDF QA (`audit_figure.py`):** Every saved PDF runs collision checks, converts embedded CFF `.otf` outlines to TrueType quadratic splines (`fix-fonts`, preventing Overleaf and `pdf.js` glyph corruption), verifies printed font sizes (`check-pdf`), and renders a raster preview (`preview`) for visual inspection.
 
 ## Font-Size Hierarchy & Ratios (10 pt Body Reference)
 
-| Element | Two-Column Main (`W = 6.75 in`, prints `~1.05x`) | One-Column SI (`W = 6.50 in`, prints `1.00x`) | Ratio to 10 pt Body |
+| Element | Two-Column Main (`W = 6.75 in`, prints `~1.05x`) | One-Column SI (`W = 6.50 in`, prints `1.00x`) | Hybrid TikZ Overview (`W ≈ 490 pt`, `1:1`) |
 | :--- | :--- | :--- | :--- |
-| **Panel letter (`A`, `B`, `C`)** | `11.0 pt` Bold (`cmunbx.otf`) | `11.5 pt` Bold (`cmunbx.otf`) | `1.10x` to `1.16x` |
-| **Axis labels & inline math** | `10.5 pt` (prints `~11.0 pt`) | `10.4 pt` | `1.04x` to `1.10x` |
-| **Headings & state glyphs** | `10.0 pt` | `9.8` to `10.0 pt` | `0.98x` to `1.05x` |
-| **Tick labels** | `9.7 pt` (prints `~10.2 pt`) | `9.6 pt` | `0.96x` to `1.02x` |
-| **Legends, notes, & callouts** | `9.5 pt` (prints `~10.0 pt`) | `9.4 pt` | `0.94x` to `1.00x` |
-| **Printed base-text floor** | **`>= 9.0 pt` (`0%` below floor)** | **`>= 9.0 pt` (`0%` below floor)** | **`>= 0.90x`** |
+| **Panel letter / tag** | `11.0 pt` Bold (`cmunbx.otf`) | `11.5 pt` Bold (`cmunbx.otf`) | `10.5 pt` `(a)` + `10.0 pt` `\textbf{Title}` |
+| **Axis labels & inline math** | `10.5 pt` (prints `~11.0 pt`) | `10.4 pt` | `8.0` to `9.0 pt` (scaled `cmr10`) |
+| **Headings & state glyphs** | `10.0 pt` | `9.8` to `10.0 pt` | `7.6 pt` rotated layer container names |
+| **Tick labels & notes** | `9.5` to `9.7 pt` (prints `~10.0 pt`) | `9.4` to `9.6 pt` | `6.6` to `7.3 pt` tensor `$l$` indices & ticks |
+| **Printed data-plot floor** | **`>= 9.0 pt` (`0%` below floor)** | **`>= 9.0 pt` (`0%` below floor)** | Proportionally scaled `cmr10` |
 
-Key hierarchy ratios: `axis_label / legend ≈ 1.11`, `axis_label / tick ≈ 1.08`, and `panel_letter / axis_label ≈ 1.05`.
+Key data-plot ratios: `axis_label / legend ≈ 1.11`, `axis_label / tick ≈ 1.08`, and `panel_letter / axis_label ≈ 1.05`.
 
 ## Signature Color Palettes
 
-| Group | Role | Hex | Notes |
+| Group | Role | Hex / RGB | Notes |
 | :--- | :--- | :--- | :--- |
-| **Ink & Spines** | Primary ink / crystal reference | `#26332a` | Botanical dark charcoal-sage (`#222222` in SI schematics) |
+| **Ink & Cards** | Primary ink / schematic background card | `#26332a` / `#f4f4f4` | Botanical dark charcoal-sage ink and `panelgray` (`RGB 244,244,244`) |
 | **Regions** | Shaded structural spans / plateau | `#e9ece6` / `#ecdfb4` | Soft sage loop band and warm plateau highlight |
 | **2D Series** | `i.i.d.` / `OPES MetaD` / `OPES Explore` | `#1f9d63` / `#5b2a86` / `#2f6f9f` | Green, deep purple, steel blue |
 | **2D Series** | `Composite MetaD` / `Composite Explore` / `‡` | `#b57a00` / `#c0392b` / `#b3261e` | Warm ochre, crimson, transition-state red |
+| **TikZ Layers** | `embed` / `module` / `readout` containers | `#dfdff7` / `#fcebe1` / `#fde1e1` | `62%`-white pastel lavender, peach, and rose containers |
 | **2D Surface** | `fes_soft` 6-stop landscape ramp | `#24305a` -> `#f1efd9` | Indigo, slate, teal, sage, pale olive, warm cream |
-| **3D PyMOL** | Static scaffold / moving motif / switch | `#779e7c` / `#ddb53b` / `#426595` | Muted botanical sage, warm gold, slate blue |
-| **3D PyMOL** | Reference state-1 ghost ribbon / sticks | `#d5dcd7` / `#a9b3ad` | Recedes cleanly behind active conformation |
+| **3D PyMOL** | Static scaffold / moving motif / switch / ghost | `#779e7c` / `#ddb53b` / `#426595` / `#d5dcd7` | Muted botanical sage, warm gold, slate blue, receding ghost |
 
-## Python Package Stack & Priorities
+## Python & LaTeX Stack Priorities
 
-| Priority | Packages | Purpose |
+| Priority | Packages / Engines | Purpose |
 | :--- | :--- | :--- |
-| **1 (Core 2D & Layout)** | `matplotlib`, `numpy`, `scipy` | `Agg` vector PDF canvas, physical-inch `Page.ax`, `CMU Serif` + `cm` math, white stroke halos, zoom-box connectors, splines, SVD/Kabsch alignment |
-| **2 (PDF Fonts & QA)** | `pymupdf`, `fonttools`, `Pillow` | CFF-to-TrueType PDF font conversion (`fix-fonts`), printed point-size & whitespace audit (`check-pdf`), PNG previews, RGBA layer compositing |
-| **3 (3D Biomolecules)** | `pymol` (headless `-qc`) | Prioritized for all 3D protein, nucleic-acid, and ligand panels (`FOV = 20 deg`, `450 DPI`, `ray_trace_mode = 1`) |
-| **4 (Structure & Chemistry)** | `gemmi`, `rdkit`, `mdtraj` | Fast mmCIF/PDB parsing, ligand bond & stereocenter geometry, DSSP secondary structure |
-| **5 (Pure Vector Schematics)** | Python -> `TikZ` (`.tex`) | Exact Python-computed coordinates emitted as pure TikZ when `\input{...}` directly into LaTeX |
+| **1 (Core 2D & Math)** | `matplotlib`, `numpy`, `scipy` | `Agg` vector PDF canvas, physical-inch `Page.ax`, `CMU Serif` + `cm` math, white stroke halos, splines, SVD/Kabsch alignment |
+| **2 (LaTeX/TikZ Engine)** | `tectonic`, `lualatex`, or `pdflatex` (`tikz`) | Python-generated hybrid TikZ canvases (`TikzCanvas`), parametric geometric micro-panels (`fix-cm` / scaled `cmr10`), and pure-TikZ `\input` sheets |
+| **3 (PDF Stitching & QA)** | `pymupdf`, `fonttools`, `Pillow` | Multi-PDF TikZ + Matplotlib stitching (`compose_pdf_panels`), CFF-to-TrueType conversion (`fix-fonts`), print-size audit (`check-pdf`), RGBA compositing |
+| **4 (3D Biomolecules)** | `pymol` (headless `-qc`) | Prioritized for all 3D protein, nucleic-acid, ligand, and `.cube` density isosurface panels (`FOV = 20 deg`, `450–600 DPI`) |
+| **5 (Structure & Chemistry)** | `gemmi`, `rdkit`, `mdtraj` | Fast mmCIF/PDB parsing, ligand bond & stereocenter geometry, DSSP secondary structure |
 
-## Quickstart Example
+## Quickstart Examples
 
-Run the standalone 3-panel quickstart script and inspect its PDF print-size report:
+Run both the 3-panel Matplotlib data quickstart and the Python-generated Hybrid TikZ workflow quickstart:
 
 ```bash
 python3 examples/quickstart_figure.py
 python3 scripts/audit_figure.py check-pdf examples/out/quickstart_figure.pdf --width 6.75 --strict
-```
 
-Or import `plotting_style` directly in any Python figure script:
-
-```python
-import sys
-sys.path.insert(0, "/path/to/plotting-style-skill/scripts")
-import plotting_style as ps
-
-pg = ps.Page(height=2.25, mode="main")  # 6.75 in two-column canvas
-pg.letter(0.04, 2.10, "A")
-ax = pg.ax(0.58, 0.44, 2.50, 1.40)
-ax.plot(x, y, color=ps.METHOD_COLORS["opes_explore"], lw=ps.LW["line"])
-ps.tidy(ax, r"round equivalents $t$", r"coverage $C$")
-pg.save("fig_demo.pdf")  # runs collision audit, CFF->TrueType fix, and PNG preview
+# Requires tectonic, lualatex, or pdflatex on PATH:
+python3 examples/quickstart_tikz_hybrid.py
 ```
 
 ## Repository Contents
 
-- [`SKILL.md`](SKILL.md): Agent skill instructions, trigger conditions, quantitative design rules, and step-by-step workflow.
-- [`scripts/plotting_style.py`](scripts/plotting_style.py): Physical-inch `Page` engine, bundled `CMU Serif` loader, color palettes, `Page.tokens()` multi-color math, state/saddle marks, and callout helpers.
+- [`SKILL.md`](SKILL.md): Agent skill instructions, medium-selection matrix, quantitative design rules, and step-by-step workflow.
+- [`scripts/plotting_style.py`](scripts/plotting_style.py): Physical-inch `Page` engine, bundled `CMU Serif` loader, palettes, `Page.tokens()` multi-color math, state/saddle marks, and callout helpers.
+- [`scripts/tikz_helpers.py`](scripts/tikz_helpers.py): Python-to-TikZ `TikzCanvas` builder, `equivariant_tower()` tensor micro-heatmaps, `affine_coords()`, `clearest_ring_point()`, Conda-safe `compile_tikz()`, and PyMuPDF `compose_pdf_panels()`.
 - [`scripts/pymol_render.py`](scripts/pymol_render.py): Headless PyMOL `perfect_look` setup, multi-layer z-depth-faded RGBA renderer, PCA/Kabsch camera math, `zoom_view`, and exact 3D-to-2D `project()`.
 - [`scripts/audit_figure.py`](scripts/audit_figure.py): CLI and Python API for `fix-fonts`, `check-pdf`, `preview`, and Matplotlib collision checks.
 - [`scripts/install.sh`](scripts/install.sh): Cross-agent installer (`--global`, `--copy`, `--target`, `--check-deps`, `--install-fonts`).
+- [`references/latex_tikz_and_hybrid_figures.md`](references/latex_tikz_and_hybrid_figures.md): Medium-selection heuristics, scaled-`cmr10` preambles, PyMOL-to-TikZ coordinate sharing, oblique 3D projections, circular magnifying lenses, and PyMuPDF stitching.
 - [`references/typography_layout_and_palettes.md`](references/typography_layout_and_palettes.md): Complete font tables, `ZOOM` scaling formula, margin economy, and hex swatches.
-- [`references/pymol_3d_and_math_overlays.md`](references/pymol_3d_and_math_overlays.md): 3D camera geometry, short-peptide loop settings, chiral wedge/dash bonds, and TikZ schematic conventions.
+- [`references/pymol_3d_and_math_overlays.md`](references/pymol_3d_and_math_overlays.md): 3D camera geometry, short-peptide loop settings, and chiral wedge/dash bonds.
 - [`references/boltz_tps_paper_catalog.md`](references/boltz_tps_paper_catalog.md): Complete 41-figure visual archetype catalog mapped to the online paper and codebase.
-- [`examples/quickstart_figure.py`](examples/quickstart_figure.py): Self-contained 3-panel demo and 4-gate QA verification.
+- [`examples/quickstart_figure.py`](examples/quickstart_figure.py) & [`examples/quickstart_tikz_hybrid.py`](examples/quickstart_tikz_hybrid.py): Self-contained Matplotlib and Hybrid TikZ demos.
 
 ## Reference Archives & License
 

@@ -1,16 +1,17 @@
 {
   "name": "plotting-style-skill",
-  "version": "1.0.0",
-  "description": "Publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern typography, inline mathematical overlays, and headless 3D PyMOL protein-ligand renders.",
+  "version": "1.1.0",
+  "description": "Publication-grade scientific figures, physical-inch Matplotlib layouts, Python-generated LaTeX/TikZ hybrid schematics, Computer Modern typography, and headless 3D PyMOL molecular renders.",
   "homepage": "https://github.com/muhammadhasyim/plotting-style-skill",
   "repository": "https://github.com/muhammadhasyim/plotting-style-skill",
   "license": "MIT",
   "keywords": [
     "matplotlib",
+    "tikz",
+    "latex",
     "pymol",
     "scientific-figures",
     "publication-plots",
-    "structural-biology",
-    "latex-typography"
+    "structural-biology"
   ]
 }

@@ -136,6 +136,10 @@ if found_dir is not None:
     print(f"  [{'OK':7s}] CMU Serif    - {n_otf} .otf file(s) in {found_dir}")
 else:
     print(f"  [{'MISSING':7s}] CMU Serif    - no cmun*.otf found (falls back to DejaVu Serif)")
+
+import shutil
+tex_bins = [b for b in ("tectonic", "lualatex", "pdflatex") if shutil.which(b)]
+print(f"  [{'OK' if tex_bins else 'MISSING':7s}] LaTeX/TikZ   - {', '.join(tex_bins) if tex_bins else 'no tectonic/lualatex/pdflatex on PATH (TikZ mode)'}")
 PY
 }
 

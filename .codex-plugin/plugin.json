@@ -1,7 +1,7 @@
 {
   "name": "plotting-style-skill",
-  "version": "1.0.0",
-  "description": "Publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern typography, inline mathematical overlays, and headless 3D PyMOL protein-ligand renders.",
+  "version": "1.1.0",
+  "description": "Publication-grade scientific figures, physical-inch Matplotlib layouts, Python-generated LaTeX/TikZ hybrid schematics, Computer Modern typography, and headless 3D PyMOL molecular renders.",
   "author": {
     "name": "plotting-style-skill",
     "url": "https://github.com/muhammadhasyim/plotting-style-skill"
@@ -9,32 +9,34 @@
   "license": "MIT",
   "keywords": [
     "matplotlib",
+    "tikz",
+    "latex",
     "pymol",
     "scientific-figures",
     "publication-plots",
-    "structural-biology",
-    "latex-typography"
+    "structural-biology"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Plotting Style Skill",
-    "shortDescription": "Publication scientific plots & 3D PyMOL figures",
-    "longDescription": "Creates publication-grade scientific figures with plotting-style-skill: print-first physical-inch canvases (6.75 in two-column and 6.50 in one-column), bundled CMU Serif + Computer Modern math typography, strict label-to-legend font-size ratios, minimal whitespace redundancy, muted botanical/ochre/slate palettes, headless orthographic PyMOL protein-ligand compositing, and 4-gate PDF verification.",
+    "shortDescription": "Publication Matplotlib, TikZ & 3D PyMOL figures",
+    "longDescription": "Creates publication-grade scientific figures with plotting-style-skill: medium-selection heuristics across physical-inch Matplotlib canvases, Python-generated LaTeX/TikZ hybrid architecture schematics with real tensor micro-heatmaps, parametric TikZ + PyMuPDF vector panel stitching, bundled CMU Serif + Computer Modern math typography, headless orthographic PyMOL renders, and 4-gate PDF verification.",
     "developerName": "plotting-style-skill",
     "category": "Science",
     "capabilities": [
       "Physical-inch Matplotlib multi-panel layout",
+      "Python-generated LaTeX/TikZ hybrid schematics & tensor towers",
+      "Lossless PyMuPDF multi-engine PDF panel stitching",
       "CMU Serif CFF-to-TrueType PDF font conversion",
       "Headless PyMOL orthographic RGBA layer rendering",
-      "3D-to-2D projected Matplotlib vector callouts",
       "Automated PDF print-size and collision auditing"
     ],
     "websiteURL": "https://github.com/muhammadhasyim/plotting-style-skill",
     "supportURL": "https://github.com/muhammadhasyim/plotting-style-skill/issues",
     "defaultPrompt": [
       "Design a two-column 6.75 in multi-panel journal figure with plotting-style-skill and audit its printed font sizes.",
-      "Plot a 2D free-energy landscape with minimum-resistance string, state markers, and a 1D profile panel.",
-      "Render a 3D PyMOL protein-ligand pocket overlay in perfect_look style with projected Matplotlib vector callouts."
+      "Build a Python-generated hybrid TikZ overview figure with real activation heatmaps, skip-connection buses, and PyMOL overlays.",
+      "Render a 3D PyMOL protein-ligand pocket overlay in perfect_look style with projected vector callouts."
     ],
     "brandColor": "#26332a",
     "logo": "./assets/logo.svg"

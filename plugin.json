@@ -1,14 +1,14 @@
 {
   "name": "plotting-style-skill",
   "displayName": "Plotting Style Skill",
-  "version": "1.0.0",
-  "description": "Publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern typography, inline mathematical overlays, and headless 3D PyMOL protein-ligand renders.",
+  "version": "1.1.0",
+  "description": "Publication-grade scientific figures, physical-inch Matplotlib layouts, Python-generated LaTeX/TikZ hybrid schematics, Computer Modern typography, and headless 3D PyMOL molecular renders.",
   "logo": "assets/logo.svg",
   "homepage": "https://github.com/muhammadhasyim/plotting-style-skill",
   "repository": "https://github.com/muhammadhasyim/plotting-style-skill",
   "suggestedPrompts": [
     "Design a two-column 6.75 in multi-panel journal figure with plotting-style-skill and audit its printed font sizes",
-    "Plot a 2D free-energy landscape with minimum-resistance string, state markers, and a 1D profile panel",
-    "Render a 3D PyMOL protein-ligand pocket overlay in perfect_look style with projected Matplotlib vector callouts"
+    "Build a Python-generated hybrid TikZ overview figure with real activation heatmaps, skip-connection buses, and PyMOL overlays",
+    "Render a 3D PyMOL protein-ligand pocket overlay in perfect_look style with projected vector callouts"
   ]
 }
