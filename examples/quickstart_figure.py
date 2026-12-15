@@ -71,7 +71,7 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
     hs.ts_mark(ax_a, 0.0, 0.48)
     ax_a.set_xlim(-2.4, 2.4)
     ax_a.set_ylim(-2.0, 2.0)
-    hs.tidy(ax_a, r"collective variable $s_1$ (\AA)", r"collective variable $s_2$ (\AA)")
+    hs.tidy(ax_a, "collective variable $s_1$ (\u00c5)", "collective variable $s_2$ (\u00c5)")
 
     # Panel B: Log-log exploration coverage scaling with IQR ribbon and in-place series labels
     pg.letter(2.44, 2.10, "B")
@@ -128,7 +128,7 @@ def build_quickstart(out_pdf: Path, preview_dpi: int = 180) -> dict:
         va="top",
         fontsize=pg.fs["legend"],
     )
-    hs.tidy(ax_c, r"residue", r"C$\alpha$ shift (\AA)")
+    hs.tidy(ax_c, "residue", "C$\\alpha$ shift (\u00c5)")
 
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     save_report = pg.save(out_pdf, preview_dpi=preview_dpi)
