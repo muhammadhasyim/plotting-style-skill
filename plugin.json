@@ -1,0 +1,18 @@
+{
+  "name": "hasyim-figure-style",
+  "displayName": "Hasyim Figure Style",
+  "version": "1.0.0",
+  "description": "Publication-grade scientific figures, physical-inch multi-panel layouts, Computer Modern typography, inline mathematical overlays, and headless 3D PyMOL protein-ligand renders.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Muhammad R. Hasyim",
+    "url": "https://github.com/muhammadhasyim"
+  },
+  "homepage": "https://github.com/muhammadhasyim/plotting-style-skill",
+  "repository": "https://github.com/muhammadhasyim/plotting-style-skill",
+  "suggestedPrompts": [
+    "Design a two-column 6.75 in multi-panel journal figure in Hasyim-figure-style and audit its printed font sizes",
+    "Plot a 2D free-energy landscape with minimum-resistance string, state markers, and a 1D profile panel",
+    "Render a 3D PyMOL protein-ligand pocket overlay in perfect_look style with projected Matplotlib vector callouts"
+  ]
+}

@@ -1,0 +1,13 @@
+# Core 2D plotting, physical-inch layout, CFF-to-TrueType PDF conversion, and print-size audit
+matplotlib>=3.7
+numpy>=1.24
+scipy>=1.10
+Pillow>=10.0
+pymupdf>=1.23
+fonttools>=4.40
+
+# Optional 3D biomolecular structure & ligand packages (install via conda/pixi/uv as needed):
+# pymol-open-source
+# gemmi>=0.6
+# rdkit>=2023.9
+# mdtraj>=1.9

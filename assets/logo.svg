@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- 10% transparent margin baked in around 204x204 rounded emblem -->
+  <rect x="26" y="26" width="204" height="204" rx="38" fill="#f5f4ea" stroke="#26332a" stroke-width="5"/>
+  <!-- Soft botanical-slate free-energy contour basins -->
+  <ellipse cx="94" cy="134" rx="46" ry="56" fill="#8dba8f" opacity="0.55"/>
+  <ellipse cx="162" cy="122" rx="44" ry="54" fill="#8dba8f" opacity="0.55"/>
+  <ellipse cx="94" cy="134" rx="30" ry="38" fill="#3f5a92" opacity="0.82"/>
+  <ellipse cx="162" cy="122" rx="28" ry="36" fill="#3f5a92" opacity="0.82"/>
+  <ellipse cx="94" cy="134" rx="16" ry="21" fill="#24305a"/>
+  <ellipse cx="162" cy="122" rx="15" ry="20" fill="#24305a"/>
+  <!-- White-haloed transition pathway string -->
+  <path d="M 94 134 C 116 146, 138 104, 162 122" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 94 134 C 116 146, 138 104, 162 122" fill="none" stroke="#b57a00" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Saddle double-dagger mark -->
+  <circle cx="128" cy="125" r="7" fill="#ffffff" stroke="#b3261e" stroke-width="3"/>
+  <!-- Numbered basin discs -->
+  <circle cx="94" cy="134" r="14" fill="#ffffff" stroke="#26332a" stroke-width="3.5"/>
+  <circle cx="162" cy="122" r="14" fill="#ffffff" stroke="#26332a" stroke-width="3.5"/>
+  <text x="94" y="139" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#26332a">1</text>
+  <text x="162" y="127" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#26332a">2</text>
+</svg>
