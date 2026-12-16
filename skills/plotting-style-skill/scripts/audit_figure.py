@@ -228,18 +228,103 @@ def check_pdf_metrics(
     }
 
 
-def render_pdf_preview(pdf_path: str | Path, out_png: str | Path | None = None, dpi: int = 170) -> Path:
-    """Fix CFF fonts and render page 1 of `pdf_path` to PNG via `pymupdf`."""
+def render_pdf_preview(
+    pdf_path: str | Path,
+    out_png: str | Path | None = None,
+    dpi: int = 170,
+    *,
+    page_num: int = 1,
+    clip_rect: tuple[float, float, float, float] | None = None,
+) -> Path:
+    """Fix CFF fonts (when page 1 standalone) and render `page_num` of `pdf_path` to PNG via `pymupdf`."""
     pymupdf = _import_pymupdf()
 
     src = Path(pdf_path)
-    fix_pdf_fonts(src)
+    if page_num == 1 and clip_rect is None:
+        fix_pdf_fonts(src)
     dst = Path(out_png) if out_png is not None else src.with_suffix(".png")
     dst.parent.mkdir(parents=True, exist_ok=True)
     doc = pymupdf.open(src)
-    doc[0].get_pixmap(dpi=dpi).save(dst)
+    page = doc[page_num - 1]
+    clip = pymupdf.Rect(clip_rect) if clip_rect is not None else None
+    page.get_pixmap(dpi=dpi, clip=clip).save(dst)
     doc.close()
     return dst
+
+
+def check_pdf_overlaps(
+    pdf_path: str | Path,
+    *,
+    page_num: int = 1,
+    clip_rect: tuple[float, float, float, float] | None = None,
+    gap_pt: float = 1.0,
+    min_pt: float = 9.0,
+) -> dict[str, Any]:
+    """Audit a compiled PDF page (standalone figure OR manuscript page) for text/text clashes and font balance."""
+    pymupdf = _import_pymupdf()
+
+    doc = pymupdf.open(pdf_path)
+    page = doc[page_num - 1]
+    clip = pymupdf.Rect(clip_rect) if clip_rect is not None else page.rect
+
+    lines_info: list[dict[str, Any]] = []
+    base_sizes: list[float] = []
+    small_spans: list[dict[str, Any]] = []
+
+    for b in page.get_text("dict", clip=clip)["blocks"]:
+        if b.get("type", 0) != 0:
+            continue
+        for ln in b.get("lines", []):
+            spans = [s for s in ln.get("spans", []) if s.get("text", "").strip()]
+            if not spans:
+                continue
+            max_sz = max(float(s["size"]) for s in spans)
+            txt = " ".join(s["text"].strip() for s in spans)
+            x0 = min(float(s["bbox"][0]) for s in spans)
+            y0 = min(float(s["bbox"][1]) for s in spans)
+            x1 = max(float(s["bbox"][2]) for s in spans)
+            y1 = max(float(s["bbox"][3]) for s in spans)
+            lines_info.append({"text": txt, "bbox": (x0, y0, x1, y1), "size": round(max_sz, 2)})
+
+            for s in spans:
+                sz = float(s["size"])
+                is_script = len(spans) > 1 and sz < 0.80 * max_sz and max_sz >= min_pt
+                if not is_script:
+                    base_sizes.append(sz)
+                    if sz < min_pt - 0.05:
+                        small_spans.append({"text": s["text"].strip(), "pt": round(sz, 2)})
+    doc.close()
+
+    overlaps: list[dict[str, Any]] = []
+    for i in range(len(lines_info)):
+        ax0, ay0, ax1, ay1 = lines_info[i]["bbox"]
+        for j in range(i + 1, len(lines_info)):
+            bx0, by0, bx1, by1 = lines_info[j]["bbox"]
+            dx = max(bx0 - ax1, ax0 - bx1)
+            dy = max(by0 - ay1, ay0 - by1)
+            if dx < gap_pt and dy < gap_pt:
+                overlaps.append({
+                    "a": lines_info[i]["text"],
+                    "b": lines_info[j]["text"],
+                    "gap_x_pt": round(dx, 2),
+                    "gap_y_pt": round(dy, 2),
+                })
+
+    distinct_tiers = sorted({round(sz * 4.0) / 4.0 for sz in base_sizes})
+    return {
+        "file": str(pdf_path),
+        "page": page_num,
+        "line_count": len(lines_info),
+        "overlap_count": len(overlaps),
+        "overlaps": overlaps,
+        "font_balance": {
+            "min_base_pt": round(min(base_sizes), 2) if base_sizes else None,
+            "max_base_pt": round(max(base_sizes), 2) if base_sizes else None,
+            "distinct_tiers_pt": distinct_tiers,
+            "below_min_pt_count": len(small_spans),
+            "below_min_pt_samples": small_spans[:10],
+        },
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -429,7 +514,18 @@ def main(argv: list[str] | None = None) -> int:
     p_prv = sub.add_parser("preview", help="Fix fonts and render viewer-accurate PNG preview")
     p_prv.add_argument("pdf", type=Path)
     p_prv.add_argument("--dpi", type=int, default=170)
+    p_prv.add_argument("--page", type=int, default=1, help="1-indexed page number")
+    p_prv.add_argument("--clip", type=float, nargs=4, default=None, metavar=("X0", "Y0", "X1", "Y1"), help="Optional crop box in PDF pt")
     p_prv.add_argument("--output", type=Path, default=None, help="Output PNG path (defaults to <pdf>.png)")
+
+    p_ovl = sub.add_parser("check-overlaps", help="Audit a compiled PDF page for text/text clashes and font-size balance")
+    p_ovl.add_argument("pdf", type=Path)
+    p_ovl.add_argument("--page", type=int, default=1, help="1-indexed page number")
+    p_ovl.add_argument("--clip", type=float, nargs=4, default=None, metavar=("X0", "Y0", "X1", "Y1"), help="Optional crop box in PDF pt")
+    p_ovl.add_argument("--gap-pt", type=float, default=1.0, help="Minimum required clearance between text lines in pt")
+    p_ovl.add_argument("--min-pt", type=float, default=9.0, help="Minimum allowed base font size in pt")
+    p_ovl.add_argument("--strict", action="store_true", help="Exit 1 if any overlap or font-size violation is found")
+    p_ovl.add_argument("--output", type=Path, default=None, help="Optional JSON report path")
 
     p_run = sub.add_parser("run-audit", help="Run a figure script while auditing Figure.savefig collisions")
     p_run.add_argument("script", type=Path)
@@ -471,8 +567,27 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "preview":
         out_png = args.output if args.output is not None else args.pdf.with_suffix(".png")
-        png = render_pdf_preview(args.pdf, out_png, dpi=args.dpi)
+        clip_t = tuple(args.clip) if args.clip is not None else None
+        png = render_pdf_preview(args.pdf, out_png, dpi=args.dpi, page_num=args.page, clip_rect=clip_t)
         print(f"Success! Preview PNG written to: {png}")
+        return 0
+
+    if args.cmd == "check-overlaps":
+        clip_t = tuple(args.clip) if args.clip is not None else None
+        rep = check_pdf_overlaps(args.pdf, page_num=args.page, clip_rect=clip_t, gap_pt=args.gap_pt, min_pt=args.min_pt)
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(rep, indent=2) + "\n")
+        fb = rep["font_balance"]
+        print(
+            f"Overlaps on {args.pdf.name} p.{args.page}: {rep['overlap_count']} clash(es); "
+            f"base fonts min/max = {fb['min_base_pt']}/{fb['max_base_pt']} pt, "
+            f"tiers = {fb['distinct_tiers_pt']}, below {args.min_pt} pt = {fb['below_min_pt_count']}"
+        )
+        for ov in rep["overlaps"]:
+            print(f"  CLASH: {ov['a']!r} <-> {ov['b']!r} (gap_x={ov['gap_x_pt']} pt, gap_y={ov['gap_y_pt']} pt)")
+        if args.strict and (rep["overlap_count"] > 0 or fb["below_min_pt_count"] > 0):
+            return 1
         return 0
 
     if args.cmd == "run-audit":

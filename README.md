@@ -111,7 +111,7 @@ See [`references/latex_tikz_and_hybrid_figures.md`](references/latex_tikz_and_hy
 3. **Body-matched `CMU Serif` + Computer Modern math:** Four core `CMU Serif` OpenType faces (`cmunrm.otf`, `cmunti.otf`, `cmunbx.otf`, `cmunbi.otf`) ship directly in `fonts/` under SIL OFL 1.1. Data subpanels carry bold standalone letters (`A`, `B`, `C`) without wordy titles; schematic labels stay at **two words or fewer** while equations (`Page.tokens()`, `\underbrace`) carry mathematical meaning.
 4. **Real activations and numerical solutions over cartoons:** Extract real forward-pass tensor slices or exact SDE/MBAR numerical solutions in Python rather than drawing arbitrary Bézier curves or placeholder network circles.
 5. **Editorial 3D PyMOL renders (`perfect_look`):** Render molecules and `.cube` density isosurfaces headlessly in PyMOL with orthographic projection (`FOV = 20 deg`, `450–600 DPI`), SVD principal-axis optimal box packing, `Pillow` RGBA layer compositing, and exact 3D-to-2D projected vector overlays in Matplotlib or TikZ.
-6. **Mandatory 4-gate PDF QA (`audit_figure.py`):** Every saved PDF runs collision checks, converts embedded CFF `.otf` outlines to TrueType quadratic splines (`fix-fonts`, preventing Overleaf and `pdf.js` glyph corruption), verifies printed font sizes (`check-pdf`), and renders a raster preview (`preview`) for visual inspection.
+6. **Mandatory 5-gate triple-check PDF QA (`audit_figure.py`):** Every figure runs live collision checks, converts embedded CFF `.otf` outlines to TrueType quadratic splines (`fix-fonts`), verifies printed font sizes (`check-pdf`), audits compiled-PDF text/text bbox clashes and font-tier balance (`check-overlaps --strict` on the actual target manuscript page for `\input` TikZ figures), and renders a raster preview (`preview`) for visual inspection.
 
 ## Font-Size Hierarchy & Ratios (10 pt Body Reference)
 
@@ -165,7 +165,7 @@ python3 examples/quickstart_tikz_hybrid.py
 - [`scripts/plotting_style.py`](scripts/plotting_style.py): Physical-inch `Page` engine, bundled `CMU Serif` loader, palettes, `Page.tokens()` multi-color math, state/saddle marks, and callout helpers.
 - [`scripts/tikz_helpers.py`](scripts/tikz_helpers.py): Python-to-TikZ `TikzCanvas` builder, `equivariant_tower()` tensor micro-heatmaps, `affine_coords()`, `clearest_ring_point()`, Conda-safe `compile_tikz()`, and PyMuPDF `compose_pdf_panels()`.
 - [`scripts/pymol_render.py`](scripts/pymol_render.py): Headless PyMOL `perfect_look` setup, multi-layer z-depth-faded RGBA renderer, PCA/Kabsch camera math, `zoom_view`, and exact 3D-to-2D `project()`.
-- [`scripts/audit_figure.py`](scripts/audit_figure.py): CLI and Python API for `fix-fonts`, `check-pdf`, `preview`, and Matplotlib collision checks.
+- [`scripts/audit_figure.py`](scripts/audit_figure.py): CLI and Python API for `fix-fonts`, `check-pdf`, `check-overlaps` (PDF text-clash & font-balance gate), `preview`, and Matplotlib collision checks.
 - [`scripts/install.sh`](scripts/install.sh): Cross-agent installer (`--global`, `--copy`, `--target`, `--check-deps`, `--install-fonts`).
 - [`references/latex_tikz_and_hybrid_figures.md`](references/latex_tikz_and_hybrid_figures.md): Medium-selection heuristics, scaled-`cmr10` preambles, PyMOL-to-TikZ coordinate sharing, oblique 3D projections, circular magnifying lenses, and PyMuPDF stitching.
 - [`references/typography_layout_and_palettes.md`](references/typography_layout_and_palettes.md): Complete font tables, `ZOOM` scaling formula, margin economy, and hex swatches.

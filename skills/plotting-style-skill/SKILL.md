@@ -25,7 +25,7 @@ Every figure follows six non-negotiable principles:
 3. **Explicit coordinate geometry with minimal whitespace redundancy:** Place every panel explicitly in physical inches (`Page.ax(x, y, w, h)`) or TeX points/centimeters (`TikzCanvas`), never `plt.subplots()` with `tight_layout()`. Strip top and right spines on data plots, share axis labels across aligned grids, and label curves in place or with compact frameless keys.
 4. **Mathematical precision, real tensors, and terse prose:** Keep panel interiors sparse (standalone panel tag `A`, `B`, `C` or `(a) \textbf{Section}`, **at most two words** per diagram label, and real model activations or numerical solutions rather than cartoon placeholders). Let equations (`\underbrace`, color-matched `Page.tokens()`, vector steps) carry the formal structure and let the LaTeX caption carry prose.
 5. **Editorial 3D biomolecular & atomistic illustrations (`perfect_look`):** Render molecules headlessly in PyMOL with orthographic projection (`FOV = 20°`, `450–600 DPI`), soft ambient lighting, multi-layer Pillow compositing or electron-density `.cube` isosurfaces, SVD/PCA mathematical cameras, and exact 3D-to-2D projected vector overlays (in either Matplotlib pixels or TikZ Angstrom-to-point coordinates).
-6. **Mandatory 4-gate PDF QA:** Audit every figure for text/line collisions, convert embedded CFF `CMU Serif` outlines to TrueType outlines (`fix-fonts`) so Overleaf/`pdf.js` never scrambles glyphs, check printed point sizes (`check-pdf`), and visually inspect a `pymupdf`-rendered PNG preview.
+6. **Mandatory 5-gate triple-check PDF QA:** Audit live Matplotlib artists for collisions, convert embedded CFF `CMU Serif` outlines to TrueType (`fix-fonts`), check printed point sizes (`check-pdf`), run **`check-overlaps --strict`** on the **actual compiled target PDF page** (flagging any text/text clash `< 1.5 pt` or unbalanced/tiny font tiers), and visually inspect a `pymupdf`-rendered PNG of that exact compiled page (never only a `10 pt` `standalone` wrapper for `\input` TikZ figures!).
 
 ## Reference Archive
 
@@ -100,7 +100,7 @@ This skill ships five self-contained scripts in `./scripts/`:
 1. [plotting_style.py](./scripts/plotting_style.py): Physical-inch Matplotlib `Page` engine, bundled `CMU Serif` setup, palettes, `fes_cmap()`, `Page.tokens()` multi-color equations, state/saddle marks, haloed arrows, zoom-box connectors, and edge-packed callouts.
 2. [tikz_helpers.py](./scripts/tikz_helpers.py): Python-to-TikZ `TikzCanvas` builder (scaled `cmr10` preamble, `panelgray` cards, `equivariant_tower()` real-tensor micro-heatmaps, `flow_arrow()`), `affine_coords()`, `clearest_ring_point()` max-min atom label placement, Conda-safe `compile_tikz()`, and PyMuPDF `compose_pdf_panels()` vector stitcher.
 3. [pymol_render.py](./scripts/pymol_render.py): Headless PyMOL `perfect_look` setup, multi-layer z-depth-faded RGBA renderer, Kabsch/PCA camera builders, `zoom_view`, and exact 3D-to-2D `project()`.
-4. [audit_figure.py](./scripts/audit_figure.py): CLI and Python API for `fix-fonts` (CFF-to-TrueType PDF outline conversion), `check-pdf` (printed font-size, stroke-width, and whitespace audit), `preview` (`pymupdf` PNG rendering), and Matplotlib collision checks.
+4. [audit_figure.py](./scripts/audit_figure.py): CLI and Python API for `fix-fonts` (CFF-to-TrueType PDF outline conversion), `check-pdf` (printed font-size, stroke-width, and whitespace audit), `check-overlaps` (compiled-PDF text/text bbox clash and font-tier balance audit on any page/crop), `preview` (`pymupdf` PNG rendering), and Matplotlib collision checks.
 5. [install.sh](./scripts/install.sh): Cross-agent installer and Python + LaTeX dependency verifier (`bash scripts/install.sh --check-deps`).
 
 ### Standard Figure-Generation Procedure
@@ -112,15 +112,18 @@ This skill ships five self-contained scripts in `./scripts/`:
    - Orient in the SVD principal-axis or Kabsch core frame, maximize bounding-box fill over in-plane rotation $\phi$, render transparent `450–600 DPI` orthoscopic PNGs (`FOV = 20°`, `smooth_loops=False` for short peptides <= 15 aa), and export projected Angstrom/pixel coordinates to JSON.
 3. **Generate vector artwork from real data:**
    - Never hand-place raw coordinates or cartoon feature blocks; drive `Page` or `TikzCanvas` from real arrays/checkpoints, and trim arrows/labels programmatically (`clearest_ring_point()`, `pack_edge_labels()`).
-4. **Run the 4-Gate QA Check via [audit_figure.py](./scripts/audit_figure.py):**
+4. **Run the Mandatory Triple-Check QA Gate via [audit_figure.py](./scripts/audit_figure.py):**
    ```bash
    python3 <skill_dir>/scripts/audit_figure.py fix-fonts path/to/fig.pdf
-   python3 <skill_dir>/scripts/audit_figure.py check-pdf path/to/fig.pdf --width 6.75
-   python3 <skill_dir>/scripts/audit_figure.py preview path/to/fig.pdf --dpi 180 --output path/to/fig.png
+   python3 <skill_dir>/scripts/audit_figure.py check-pdf path/to/fig.pdf --width 6.75 --strict
+   python3 <skill_dir>/scripts/audit_figure.py check-overlaps path/to/target.pdf --page 1 --gap-pt 1.5 --min-pt 9.0 --strict
+   python3 <skill_dir>/scripts/audit_figure.py preview path/to/target.pdf --page 1 --dpi 180 --output path/to/fig.png
    ```
-   Always inspect `path/to/fig.png` directly with the multimodal file-reading tool before presenting the figure.
+   For `\input` TikZ figures, ALWAYS run `check-overlaps` and `preview` on the **actual compiled manuscript PDF page** (using `--page <N> --clip ...`), not just a standalone wrapper, and visually inspect `path/to/fig.png` for text-vs-spine, text-vs-curve, and short-arrow issues before presenting the figure.
 
 ## Common Mistakes to Avoid
+
+- **Never rely on relative LaTeX font macros (`\footnotesize`, `\scriptsize`, `\small`) in `\input` TikZ figures:** They expand unpredictably when included in an `11 pt` or `12 pt` manuscript, causing tick/axis-label collisions and unbalanced font tiers. Always lock explicit `\fontsize{...}{...}\selectfont` sizes (`11.5 / 10.2 / 9.2 pt` for SI) and triple-check with `check-overlaps --strict` on the actual compiled manuscript PDF page.
 
 - **Never hand-draw fake neural-network circles or fake Bézier data curves in TikZ:** Compute real forward-pass activations or exact SDE/KDE/MBAR curves in Python and emit exact TikZ coordinates (`TikzCanvas.equivariant_tower()`, `affine_coords()`).
 - **Never let LaTeX load wide optical `cmr6`/`cmr7` fonts in dense TikZ diagrams or overflow `16384 pt`:** Use `\DeclareFontShape{OT1}{cmr}{m}{n}{<->cmr10}{}` (or `\RequirePackage{fix-cm}` at `9.5 pt`), and wrap high-frequency angles with `mod(\v, 6.283185)` before `deg(...)` inside TikZ `declare function`.
